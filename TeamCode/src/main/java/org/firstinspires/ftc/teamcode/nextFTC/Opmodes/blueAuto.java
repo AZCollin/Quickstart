@@ -124,7 +124,7 @@ public class blueAuto extends NextOpMode {
                 parallel(
                         follow(follower, path4()),
                         sequential(
-                                waitMs(500),
+                                waitMs(1000),
                                 robot.pollen.open()
                                 ),
                         robot.flapper.close(),

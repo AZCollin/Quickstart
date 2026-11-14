@@ -12,6 +12,7 @@ public class Intake implements Mechanism {
     NextMotor intake = new NextMotor(RobotController.expansionHub(), 2);
 
     public Command go() {return instant(() -> intake.setThrottle(0.9));}
+    public Command outtake() {return instant(() -> intake.setThrottle(-0.9));}
     public Command stop() { return instant(() -> intake.setThrottle(0));}
 
 }

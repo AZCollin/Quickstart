@@ -12,6 +12,7 @@ public class Motor implements Mechanism {
     NextMotor Motor = new NextMotor(RobotController.expansionHub(), 0);
 
     public Command go() {return instant(() -> Motor.setThrottle(0.9));}
+    public Command outtake() {return instant(() -> Motor.setThrottle(-0.9));}
     public Command stop() { return instant(() -> Motor.setThrottle(0));}
 
 }

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.nextFTC.Opmodes;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad2;
 import com.acmerobotics.dashboard.FtcDashboard;
 
 import org.firstinspires.ftc.teamcode.nextFTC.MyRobot;
@@ -28,10 +30,11 @@ public class MyTeleop extends NextOpMode {
     }
     @Override
     public void periodic() {
+        driver.dpadLeft().whileTrue(robot.intake.outtake()).whileTrue(robot.motor.outtake()).onFalse(robot.intake.stop().with(robot.motor.stop()));
         driver.x().onTrue(robot.pollen.open()).onFalse(robot.pollen.close());
         driver.a().whileTrue(robot.flapper.open()).onFalse(robot.flapper.close());
-        driver.y().whileTrue(robot.lift.up()).onFalse(robot.lift.stop());
-        driver.b().whileTrue(robot.lift.down()).onFalse(robot.lift.stop());
+        driver.dpadUp().whileTrue(robot.lift.up()).onFalse(robot.lift.stop());
+        driver.dpadDown().whileTrue(robot.lift.down()).onFalse(robot.lift.stop());
         driver.rightBumper().whileTrue(robot.motor.go()).onFalse(robot.motor.stop());
         driver.rightTrigger().isOver(0.3).whileTrue(robot.intake.go()).onFalse(robot.intake.stop());
         driver.leftBumper().whileTrue(robot.launcher.go()).onFalse(robot.launcher.stop());
