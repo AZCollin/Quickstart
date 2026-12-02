@@ -15,21 +15,25 @@ import dev.nextftc.robot.Mechanism;
 
 @Config
 public class Launcher implements Mechanism {
-    public static double P = 0.003;
-    public static double I = 0.0;
-    public static double D = 0.0005;
+    public static double P = 0.00000004;
+    public static double I = 0;
+    public static double D = 0;
+    public static double S = 0.04;
+    public static double V = 0.00033;
+    public static double A = 0;
 
-    public static double targetVelocity = -950;
+    public static double targetVelocity = -1600;
     public static double targetVelocity1 = -900;
-    public NextMotor launcher = new NextMotor(RobotController.expansionHub(), 1, Radians.of(2 * Math.PI / 537.7));
-
-    PIDController pid = new PIDController(new PIDCoefficients(P, I, D));
+    public NextMotor launcher = new NextMotor(RobotController.expansionHub(), 2, Radians.of(2 * Math.PI / 537.7));
 
     public Command go() {
         return instant(() -> {
                 launcher.getVelocityConstants().setKP(P);
                 launcher.getVelocityConstants().setKI(I);
                 launcher.getVelocityConstants().setKD(D);
+                launcher.getVelocityConstants().setKV(V);
+                launcher.getVelocityConstants().setKS(S);
+                launcher.getVelocityConstants().setKA(A);
 
             launcher.setVelocitySetpoint(
                     DegreesPerSecond.of(targetVelocity)
@@ -41,6 +45,9 @@ public class Launcher implements Mechanism {
             launcher.getVelocityConstants().setKP(P);
             launcher.getVelocityConstants().setKI(I);
             launcher.getVelocityConstants().setKD(D);
+            launcher.getVelocityConstants().setKV(V);
+            launcher.getVelocityConstants().setKS(S);
+            launcher.getVelocityConstants().setKA(A);
 
             launcher.setVelocitySetpoint(
                     DegreesPerSecond.of(targetVelocity1)

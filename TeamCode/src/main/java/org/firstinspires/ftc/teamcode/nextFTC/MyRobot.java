@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Intake;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Launcher;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Lift;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Motor;
+import org.firstinspires.ftc.teamcode.nextFTC.Subystems.NectarLauncher;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Pollen;
 
 import java.util.Set;
@@ -23,11 +24,12 @@ public class MyRobot implements NextRobot {
     public Intake intake = new Intake();
     public Pollen pollen = new Pollen();
     public Lift lift = new Lift();
+    public NectarLauncher nectarLauncher = new NectarLauncher();
 
 
 
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(flapper, motor,launcher,intake, drivetrain,pollen,lift);
+        return Set.of(flapper, motor,launcher,intake, drivetrain,pollen,lift,nectarLauncher);
     }
 }

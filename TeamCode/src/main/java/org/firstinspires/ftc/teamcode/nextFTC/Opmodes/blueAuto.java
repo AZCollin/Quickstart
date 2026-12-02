@@ -46,15 +46,14 @@ public class blueAuto extends NextOpMode {
     private MyRobot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     // Poses
-    private final Pose start = poseFactory.of(85.075, 133.0858, 90);
-    private final Pose startPoint = poseFactory.of(98, 121, 90);
-    private final Pose preparePickup = poseFactory.of(118.4575, 133.1734, 0);
-    private final Pose pickup = poseFactory.of(126.2454, 130.7577, 0);
+    private final Pose start = poseFactory.of(83, 133, 0);
+    private final Pose preparePickup = poseFactory.of(83, 106, 0);
+    private final Pose pickup = poseFactory.of(133, 128, 0);
     private final Pose startCurveToShoot = poseFactory.of(126.2454, 130.7577, 0);
-    private final Pose startCurveToShootEnd = poseFactory.of(78.8899, 12.4142, 270);
-    private final Pose startCurveToShootPoint = poseFactory.of(121.6691, 47.5602, 0);
-    private final Pose pickup2Startbackup = poseFactory.of(82.8899, 15.4142, 270);
-    private final Pose pickup2Start = poseFactory.of(82.8899, 23.4142, 270);
+    private final Pose startCurveToShootEnd = poseFactory.of(83, 31, 180);
+    private final Pose startCurveToShootPoint = poseFactory.of(105, 3, 0);
+    private final Pose pickup2StartPoint = poseFactory.of(82.8899, 15.4142, 180);
+    private final Pose pickup2Start = poseFactory.of(82.8899, 23.4142, 180);
     private final Pose pickup2End = poseFactory.of(125.1604, 95, 0);
     private final Pose pickup2Point1 = poseFactory.of(117.5984, 45.3261, 0);
     private final Pose pickup2Point2 = poseFactory.of(107.5984, 95.3261, 0);
@@ -63,7 +62,7 @@ public class blueAuto extends NextOpMode {
     private final Pose backToShootEnd = poseFactory.of(127.89, 39.41, 270);
 
     public Path path1() {
-        return Paths.curve(start, startPoint, preparePickup).linear(start, preparePickup);
+        return Paths.line(start, preparePickup).linear(start, preparePickup);
 
     }
 
@@ -79,7 +78,7 @@ public class blueAuto extends NextOpMode {
     }
 
     public Path path4() {
-        return Paths.through(pickup2Start, pickup2Point1,pickup2Point2,pickup2End).linear(pickup2Startbackup, pickup2End);
+        return Paths.through(pickup2Start, pickup2Point1,pickup2Point2,pickup2End).linear(pickup2StartPoint, pickup2End);
     }
 
     public Path path5() {

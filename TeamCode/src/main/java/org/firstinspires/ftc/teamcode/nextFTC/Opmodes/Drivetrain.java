@@ -17,8 +17,14 @@ public class Drivetrain implements Mechanism {
     NextMotor backRight = new NextMotor(RobotController.controlHub(), 3);
 
     public void startDrive(Gamepad gamepad) {
-        backLeft.setDirection(NextMotor.Direction.REVERSE);
-        frontRight.setDirection(NextMotor.Direction.REVERSE);
+        frontLeft.setDirection(NextMotor.Direction.REVERSE);
+        backRight.setDirection(NextMotor.Direction.REVERSE);
+
+        frontLeft.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE);
+        frontRight.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE);
+        backLeft.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE);
+        backRight.setZeroPowerBehavior(NextMotor.ZeroPowerBehavior.BRAKE);
+
         DriveCommands.mecanumDrive(frontLeft, frontRight, backLeft, backRight, gamepad).schedule();
     }
 }

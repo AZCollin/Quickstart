@@ -6,6 +6,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 
 import org.firstinspires.ftc.teamcode.nextFTC.MyRobot;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Launcher;
+import org.firstinspires.ftc.teamcode.nextFTC.Subystems.NectarLauncher;
 
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
@@ -38,9 +39,12 @@ public class MyTeleop extends NextOpMode {
         driver.rightBumper().whileTrue(robot.motor.go()).onFalse(robot.motor.stop());
         driver.rightTrigger().isOver(0.3).whileTrue(robot.intake.go()).onFalse(robot.intake.stop());
         driver.leftBumper().whileTrue(robot.launcher.go()).onFalse(robot.launcher.stop());
+        driver.leftBumper().whileTrue(robot.nectarLauncher.go()).onFalse(robot.nectarLauncher.stop());
 
         FtcDashboard.getInstance().getTelemetry().addData("Target Velocity", Launcher.targetVelocity / 100.0);
         FtcDashboard.getInstance().getTelemetry().addData("Actual Velocity", robot.launcher.launcher.getEncoderVelocity());
+        FtcDashboard.getInstance().getTelemetry().addData("n Target Velocity", NectarLauncher.targetVelocity / 100.0);
+        FtcDashboard.getInstance().getTelemetry().addData("n Actual Velocity", robot.nectarLauncher.nectarLauncher.getEncoderVelocity());
         telemetry.addData("Target velo", Launcher.targetVelocity / 100.0);
         telemetry.addData("Actual Velocity", robot.launcher.launcher.getEncoderVelocity());
         telemetry.update();
