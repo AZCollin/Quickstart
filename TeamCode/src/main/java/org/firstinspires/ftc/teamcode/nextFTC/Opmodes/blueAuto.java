@@ -46,9 +46,10 @@ public class blueAuto extends NextOpMode {
     private MyRobot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     // Poses
-    private final Pose start = poseFactory.of(83, 133, 0);
-    private final Pose preparePickup = poseFactory.of(83, 106, 0);
-    private final Pose pickup = poseFactory.of(133, 128, 0);
+    private final Pose start = poseFactory.of(85, 133, 0);
+    private final Pose shoot = poseFactory.of(83, 106, 0);
+    private final Pose preparePickup = poseFactory.of(118, 133, 0);
+    private final Pose pickup = poseFactory.of(133, 133, 0);
     private final Pose startCurveToShoot = poseFactory.of(126.2454, 130.7577, 0);
     private final Pose startCurveToShootEnd = poseFactory.of(83, 31, 180);
     private final Pose startCurveToShootPoint = poseFactory.of(105, 3, 0);
@@ -62,7 +63,11 @@ public class blueAuto extends NextOpMode {
     private final Pose backToShootEnd = poseFactory.of(127.89, 39.41, 270);
 
     public Path path1() {
-        return Paths.line(start, preparePickup).linear(start, preparePickup);
+        return Paths.line(start, shoot).linear(start, shoot);
+
+    }
+    public Path path53() {
+        return Paths.line(shoot, preparePickup).linear(shoot, preparePickup);
 
     }
 
@@ -88,28 +93,26 @@ public class blueAuto extends NextOpMode {
         return sequential(
                 sequential(
                         parallel(
-                robot.launcher.go1()
-
-                                ),
-                        waitMs(3000),
+                robot.launcher.go()
+                        ),
+                        follow(follower, path1()),
+                        waitMs(2000),
                         robot.flapper.open(),
                         robot.intake.go(),
                         robot.motor.go(),
-                        waitMs(200),
-                        robot.intake.stop(),
                         waitMs(2000),
-                        robot.motor.stop(),
-                        robot.flapper.close()
+                        robot.flapper.close(),
+                        robot.intake.go(),
+                        robot.motor.go()
                         ),
-                follow(follower, path1()),
-                robot.intake.go(),
-                robot.motor.go(),
+
                 parallel(
-                    follow(follower, path2()),
+                    follow(follower, path53()),
                         robot.flapper.close()
 
 
                         ),
+                follow(follower,path2()),
                 follow(follower, path3()),
                 robot.flapper.open(),
                 robot.intake.go(),
@@ -149,7 +152,6 @@ public class blueAuto extends NextOpMode {
 
         );
     }
-
 
 
     @Override

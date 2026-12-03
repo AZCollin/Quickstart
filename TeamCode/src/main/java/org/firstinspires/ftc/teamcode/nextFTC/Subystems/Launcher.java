@@ -23,7 +23,7 @@ public class Launcher implements Mechanism {
     public static double A = 0;
 
     public static double targetVelocity = -1600;
-    public static double targetVelocity1 = -900;
+    public static double targetVelocity1 = -1600;
     public NextMotor launcher = new NextMotor(RobotController.expansionHub(), 2, Radians.of(2 * Math.PI / 537.7));
 
     public Command go() {
@@ -50,7 +50,7 @@ public class Launcher implements Mechanism {
             launcher.getVelocityConstants().setKA(A);
 
             launcher.setVelocitySetpoint(
-                    DegreesPerSecond.of(targetVelocity1)
+                    DegreesPerSecond.of(targetVelocity)
             );
         });
     }

@@ -8,7 +8,7 @@ import dev.nextftc.robot.Mechanism;
 
 public class Pollen implements Mechanism {
 
-    NextServo Pollen = new NextServo(RobotController.controlHub(), 1);
+    NextServo Pollen = new NextServo(RobotController.controlHub(), 2);
 
     public Command open() { return instant(() -> Pollen.setPosition(0.15)); }
     public Command close() { return instant(() -> Pollen.setPosition(0.7)); }

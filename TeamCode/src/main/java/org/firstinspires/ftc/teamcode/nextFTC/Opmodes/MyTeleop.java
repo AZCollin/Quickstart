@@ -33,13 +33,14 @@ public class MyTeleop extends NextOpMode {
     public void periodic() {
         driver.dpadLeft().whileTrue(robot.intake.outtake()).whileTrue(robot.motor.outtake()).onFalse(robot.intake.stop().with(robot.motor.stop()));
         driver.x().onTrue(robot.pollen.open()).onFalse(robot.pollen.close());
-        driver.a().whileTrue(robot.flapper.open()).onFalse(robot.flapper.close());
+        driver.a().whileTrue(robot.flapper.open()).whileTrue(robot.nectarFlapper.open()).onFalse(robot.flapper.close()).onFalse(robot.nectarFlapper.close());
         driver.dpadUp().whileTrue(robot.lift.up()).onFalse(robot.lift.stop());
         driver.dpadDown().whileTrue(robot.lift.down()).onFalse(robot.lift.stop());
         driver.rightBumper().whileTrue(robot.motor.go()).onFalse(robot.motor.stop());
         driver.rightTrigger().isOver(0.3).whileTrue(robot.intake.go()).onFalse(robot.intake.stop());
         driver.leftBumper().whileTrue(robot.launcher.go()).onFalse(robot.launcher.stop());
         driver.leftBumper().whileTrue(robot.nectarLauncher.go()).onFalse(robot.nectarLauncher.stop());
+
 
         FtcDashboard.getInstance().getTelemetry().addData("Target Velocity", Launcher.targetVelocity / 100.0);
         FtcDashboard.getInstance().getTelemetry().addData("Actual Velocity", robot.launcher.launcher.getEncoderVelocity());
