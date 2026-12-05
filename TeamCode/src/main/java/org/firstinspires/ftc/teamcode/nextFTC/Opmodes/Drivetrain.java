@@ -15,7 +15,6 @@ public class Drivetrain implements Mechanism {
     NextMotor frontRight = new NextMotor(RobotController.controlHub(), 1);
     NextMotor backLeft = new NextMotor(RobotController.controlHub(), 2);
     NextMotor backRight = new NextMotor(RobotController.controlHub(), 3);
-
     public void startDrive(Gamepad gamepad) {
         frontLeft.setDirection(NextMotor.Direction.REVERSE);
         backRight.setDirection(NextMotor.Direction.REVERSE);

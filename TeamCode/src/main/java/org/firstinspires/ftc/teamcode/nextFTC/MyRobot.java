@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.nextFTC;
 
-import com.qualcomm.robotcore.hardware.HardwareMap;
-
 import org.firstinspires.ftc.teamcode.nextFTC.Opmodes.Drivetrain;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Flapper;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Intake;
@@ -11,13 +9,16 @@ import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Motor;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.NectarFlapper;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.NectarLauncher;
 import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Pollen;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Set;
 
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.NextRobot;
+import dev.nextftc.v2.pedro.PedroMechanism;
 
 public class MyRobot implements NextRobot {
+    public PedroMechanism pedro = new PedroMechanism(Constants::create);
     public Drivetrain drivetrain = new Drivetrain();
     public Flapper flapper = new Flapper();
     public NectarFlapper nectarFlapper = new NectarFlapper();
@@ -30,8 +31,12 @@ public class MyRobot implements NextRobot {
 
 
 
+
+
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(flapper, motor,launcher,intake, drivetrain,pollen,lift,nectarLauncher);
+        return Set.of(pedro,flapper, motor,launcher,intake, drivetrain,pollen,lift,nectarLauncher,nectarFlapper);
     }
+
 }
+

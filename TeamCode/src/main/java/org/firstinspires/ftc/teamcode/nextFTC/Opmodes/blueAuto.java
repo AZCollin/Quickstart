@@ -3,47 +3,41 @@ import com.pedropathing.api.Paths;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 
-import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.opMode;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
 
 import com.pedropathing.api.PoseFactory;
 
-import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.ivy.pedro.PedroCommands;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 
 import org.firstinspires.ftc.teamcode.nextFTC.MyRobot;
-import org.firstinspires.ftc.teamcode.nextFTC.Subystems.Launcher;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.pedropathing.ivy.Scheduler;
 
+import java.util.Set;
+
+import dev.nextftc.robot.Mechanism;
+import dev.nextftc.robot.opmode.BulkReadHook;
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
 
 
 @NextAutonomous(name = "blueAuto")
 public class blueAuto extends NextOpMode {
-
-    public Follower follower;
     public blueAuto(MyRobot robot) {
         super(robot);
         this.robot = robot;
-
-        follower = Constants.create(hardwareMap);
+        this.follower = robot.pedro.follower();
         follower.setPose(start);
     }
-    private MyRobot robot;
+    private final Follower follower;
+    private final MyRobot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     // Poses
     private final Pose start = poseFactory.of(85, 133, 0);
@@ -90,11 +84,12 @@ public class blueAuto extends NextOpMode {
         return Paths.line(backToShoot, backToShootEnd).constant(backToShoot);
     }
     private Command autoRoutine(){
-        return sequential(
+        return parallel(
+                parallel(
+                        robot.launcher.go1(),
                 sequential(
-                        parallel(
-                robot.launcher.go()
-                        ),
+
+
                         follow(follower, path1()),
                         waitMs(2000),
                         robot.flapper.open(),
@@ -149,19 +144,18 @@ public class blueAuto extends NextOpMode {
                 robot.motor.stop(),
                 robot.flapper.close()
 
-
+                )
         );
     }
 
 
     @Override
     public void start() {
-        schedule(autoRoutine());
+        autoRoutine().schedule();
     }
 
     @Override
     public void periodic() {
-        follower.update();
 
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
