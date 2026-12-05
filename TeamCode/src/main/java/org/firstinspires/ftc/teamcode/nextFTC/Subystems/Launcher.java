@@ -27,7 +27,7 @@ public class Launcher implements Mechanism {
     public NextMotor launcher = new NextMotor(RobotController.expansionHub(), 2, Radians.of(2 * Math.PI / 537.7));
 
     public Command go() {
-        return instant(() -> {
+        return infinite(() -> {
                 launcher.getVelocityConstants().setKP(P);
                 launcher.getVelocityConstants().setKI(I);
                 launcher.getVelocityConstants().setKD(D);

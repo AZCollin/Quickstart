@@ -34,7 +34,7 @@ public class blueAuto extends NextOpMode {
         super(robot);
         this.robot = robot;
         this.follower = robot.pedro.follower();
-        follower.setPose(start);
+        robot.pedro.follower().setPose(new Pose(85, 133, 0));
     }
     private final Follower follower;
     private final MyRobot robot;
@@ -85,8 +85,7 @@ public class blueAuto extends NextOpMode {
     }
     private Command autoRoutine(){
         return parallel(
-                parallel(
-                        robot.launcher.go1(),
+                        robot.launcher.go(),
                 sequential(
 
 
@@ -98,52 +97,51 @@ public class blueAuto extends NextOpMode {
                         waitMs(2000),
                         robot.flapper.close(),
                         robot.intake.go(),
-                        robot.motor.go()
+                        robot.motor.go(),
+
+
+                        parallel(
+                                follow(follower, path53()),
+                                robot.flapper.close()
+
+
                         ),
-
-                parallel(
-                    follow(follower, path53()),
-                        robot.flapper.close()
-
-
-                        ),
-                follow(follower,path2()),
-                follow(follower, path3()),
-                robot.flapper.open(),
-                robot.intake.go(),
-                robot.motor.go(),
-                waitMs(200),
-                robot.intake.stop(),
-                waitMs(2000),
-                robot.motor.stop(),
-                robot.flapper.close(),
-                follow(follower, path98()),
-                parallel(
-                        follow(follower, path4()),
-                        sequential(
-                                waitMs(1000),
-                                robot.pollen.open()
-                                ),
-                        robot.flapper.close(),
+                        follow(follower,path2()),
+                        follow(follower, path3()),
+                        robot.flapper.open(),
                         robot.intake.go(),
-                        robot.motor.go()
+                        robot.motor.go(),
+                        waitMs(200),
+                        robot.intake.stop(),
+                        waitMs(2000),
+                        robot.motor.stop(),
+                        robot.flapper.close(),
+                        follow(follower, path98()),
+                        parallel(
+                                follow(follower, path4()),
+                                sequential(
+                                        waitMs(1000),
+                                        robot.pollen.open()
+                                ),
+                                robot.flapper.close(),
+                                robot.intake.go(),
+                                robot.motor.go()
 
-                ),
-
-                waitMs(2000),
-                parallel(
-                follow(follower, path5()),
-                        robot.pollen.close()
                         ),
-                robot.flapper.open(),
-                robot.intake.go(),
-                robot.motor.go(),
-                waitMs(200),
-                robot.intake.stop(),
-                waitMs(2000),
-                robot.motor.stop(),
-                robot.flapper.close()
 
+                        waitMs(2000),
+                        parallel(
+                                follow(follower, path5()),
+                                robot.pollen.close()
+                        ),
+                        robot.flapper.open(),
+                        robot.intake.go(),
+                        robot.motor.go(),
+                        waitMs(200),
+                        robot.intake.stop(),
+                        waitMs(2000),
+                        robot.motor.stop(),
+                        robot.flapper.close()
                 )
         );
     }
@@ -156,7 +154,6 @@ public class blueAuto extends NextOpMode {
 
     @Override
     public void periodic() {
-
         telemetry.addData("X", follower.pose().x());
         telemetry.addData("Y", follower.pose().y());
         telemetry.addData("Heading",
