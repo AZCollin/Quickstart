@@ -8,8 +8,8 @@ import dev.nextftc.robot.Mechanism;
 
 public class NectarFlapper implements Mechanism {
 
-    NextServo nectarFlapper = new NextServo(RobotController.expansionHub(), 0);
+    NextServo nectarFlapper = new NextServo(RobotController.controlHub(), 0);
+    public Command open() { return instant(() -> nectarFlapper.setPosition(0.55)); }
+    public Command close() { return instant(() -> nectarFlapper.setPosition(0.8)); }
 
-    public Command open() { return instant(() -> nectarFlapper.setPosition(1.0)); }
-    public Command close() { return instant(() -> nectarFlapper.setPosition(0.6)); }
 }

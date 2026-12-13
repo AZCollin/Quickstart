@@ -19,10 +19,10 @@ public class Launcher implements Mechanism {
     public static double I = 0;
     public static double D = 0;
     public static double S = 0.04;
-    public static double V = 0.00033;
+    public static double V = 0.00039;
     public static double A = 0;
 
-    public static double targetVelocity = -1600;
+    public static double targetVelocity = -1500;
     public static double targetVelocity1 = -1600;
     public NextMotor launcher = new NextMotor(RobotController.expansionHub(), 2, Radians.of(2 * Math.PI / 537.7));
 
@@ -41,7 +41,7 @@ public class Launcher implements Mechanism {
         });
     }
     public Command go1() {
-        return instant(() -> {
+        return infinite(() -> {
             launcher.getVelocityConstants().setKP(P);
             launcher.getVelocityConstants().setKI(I);
             launcher.getVelocityConstants().setKD(D);

@@ -20,7 +20,7 @@ public class NectarLauncher implements Mechanism {
     public static double V = 0.00033;
     public static double A = 0;
 
-    public static double targetVelocity = 1600;
+    public static double targetVelocity = 1800;
     public static double targetVelocity1 = -900;
     public NextMotor nectarLauncher = new NextMotor(RobotController.expansionHub(), 1, Radians.of(2 * Math.PI / 537.7));
 

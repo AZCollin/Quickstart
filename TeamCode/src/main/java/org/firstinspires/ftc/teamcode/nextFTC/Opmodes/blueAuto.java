@@ -34,22 +34,23 @@ public class blueAuto extends NextOpMode {
         super(robot);
         this.robot = robot;
         this.follower = robot.pedro.follower();
-        robot.pedro.follower().setPose(new Pose(85, 133, 0));
+        robot.pedro.follower().setPose(start);
     }
     private final Follower follower;
     private final MyRobot robot;
     private final PoseFactory poseFactory = PoseFactory.degrees();
     // Poses
     private final Pose start = poseFactory.of(85, 133, 0);
-    private final Pose shoot = poseFactory.of(83, 106, 0);
+    private final Pose shoot = poseFactory.of(85, 109, 0);
     private final Pose preparePickup = poseFactory.of(118, 133, 0);
-    private final Pose pickup = poseFactory.of(133, 133, 0);
+    private final Pose pickup = poseFactory.of(131, 133, 0);
+
     private final Pose startCurveToShoot = poseFactory.of(126.2454, 130.7577, 0);
-    private final Pose startCurveToShootEnd = poseFactory.of(83, 31, 180);
+    private final Pose startCurveToShootEnd = poseFactory.of(81, 40, 180);
     private final Pose startCurveToShootPoint = poseFactory.of(105, 3, 0);
     private final Pose pickup2StartPoint = poseFactory.of(82.8899, 15.4142, 180);
-    private final Pose pickup2Start = poseFactory.of(82.8899, 23.4142, 180);
-    private final Pose pickup2End = poseFactory.of(125.1604, 95, 0);
+    private final Pose pickup2Start = poseFactory.of(83.8899, 25.4142, 180);
+    private final Pose pickup2End = poseFactory.of(127.1604, 98, 0);
     private final Pose pickup2Point1 = poseFactory.of(117.5984, 45.3261, 0);
     private final Pose pickup2Point2 = poseFactory.of(107.5984, 95.3261, 0);
 
@@ -67,6 +68,7 @@ public class blueAuto extends NextOpMode {
 
     public Path path2() {
         return Paths.line(preparePickup, pickup).constant(pickup);
+
     }
 
     public Path path3() {
@@ -85,20 +87,16 @@ public class blueAuto extends NextOpMode {
     }
     private Command autoRoutine(){
         return parallel(
-                        robot.launcher.go(),
+                waitMs(100),
+                robot.launcher.go1(),
                 sequential(
-
-
                         follow(follower, path1()),
                         waitMs(2000),
                         robot.flapper.open(),
-                        robot.intake.go(),
+                        waitMs(1000),
+                        robot.intake.goSlow(),
                         robot.motor.go(),
-                        waitMs(2000),
-                        robot.flapper.close(),
-                        robot.intake.go(),
-                        robot.motor.go(),
-
+                        waitMs(3000),
 
                         parallel(
                                 follow(follower, path53()),
@@ -106,17 +104,15 @@ public class blueAuto extends NextOpMode {
 
 
                         ),
-                        follow(follower,path2()),
-                        follow(follower, path3()),
-                        robot.flapper.open(),
                         robot.intake.go(),
-                        robot.motor.go(),
-                        waitMs(200),
-                        robot.intake.stop(),
+                        follow(follower,path2().with(Constants.foresightConfig.maxPathSpeed.at(0.2))),
+                        follow(follower, path3()),
                         waitMs(2000),
-                        robot.motor.stop(),
-                        robot.flapper.close(),
-                        follow(follower, path98()),
+                        robot.flapper.open(),
+                        waitMs(1000),
+                        robot.intake.goSlow(),
+                        robot.motor.go(),
+                        waitMs(3000),
                         parallel(
                                 follow(follower, path4()),
                                 sequential(
@@ -133,15 +129,7 @@ public class blueAuto extends NextOpMode {
                         parallel(
                                 follow(follower, path5()),
                                 robot.pollen.close()
-                        ),
-                        robot.flapper.open(),
-                        robot.intake.go(),
-                        robot.motor.go(),
-                        waitMs(200),
-                        robot.intake.stop(),
-                        waitMs(2000),
-                        robot.motor.stop(),
-                        robot.flapper.close()
+                        )
                 )
         );
     }
